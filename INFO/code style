@@ -1,0 +1,18 @@
+Namespace:
+	Namespace divide is '_'. name of type writing with UPSYMVOLS like sodulibc_STRING. Type could has his namespace, with metods and some vars and consts that it use. 
+	If u has static methods like from C++ and u want to impl them, write static namespace like sodulibc_string_Create(), sodulibc_STRING_Append(char val). 
+	Functions's name starts from Up symvol. Also there is no public or private, just include public dont include private in header file.
+	Root namespace in this lib is sodulibc. U can write with OOP style if u write like i explain before or dont do it and write in other stile but all style of code 
+	i hope u get.
+
+Macros:
+	if pubic in header of corse we have prefix. its sodu with no '_'. Dont use _ in macros ever. Also if this macro private from user of lib, we could write this with 
+	no prefix. Doing public macros with prefix we do it for every module and general macro file, bcse it is cool write add(str1, str2); with imported only 
+	STRING module and add(str1, vec1); with imported all library. 
+
+General:
+	Files in src dir, in "general.c" all functions INLINE! for speed.
+
+Include:
+	Dir with header files. Complete files! for every module, and all library full imported.
+

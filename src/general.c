@@ -15,3 +15,14 @@ INLINE bool sodulibc_check(void *ptr) {
 	out true;
 }
 
+
+INLINE bool sodulibc_equals(char *f, char *s) {
+
+	for (ulongi i = 0; f[i] != '\0'; i++) {
+	
+		if (f[i] != s[i]) { out false; }
+	
+	}
+	if (s[i] != '\0') { out false; }
+
+}

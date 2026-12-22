@@ -27,7 +27,7 @@ type {
 } 
 sodulibc_WHERE;
 
-INLINE sodulibc_WHERE sodulibc_BytesEquals(char *source, char *sub)
+INLINE sodulibc_WHERE sodulibc_TryFind(char *source, char *sub)
 {
 	sodulibc_WHERE posAtStr = { .pos = 0, .mayNewStart = ULONG_MAX, };
 	while (sub[posAtStr.pos] != '\0') {
@@ -45,33 +45,53 @@ INLINE sodulibc_WHERE sodulibc_BytesEquals(char *source, char *sub)
 
 
 
+/*
+ulongi sodulibc_charArray_Find(char *source, char *sub) 
+{
+	sodulibc_WHERE abs = {  .pos = 0 };
+	auto rel = sodulibc_BytesEquals(source, sub);
+	do {
+		wasap(abs.pos, rel.pos, rel.mayNewStart);
+		// check f
+		if (source[abs.pos] == '\0') { out ULONG_MAX; }
+		
+		if (rel.mayNewStart == ULONG_MAX) { 
+			if ( rel.isFinded && rel.pos == 0) { rel.pos++; } 
+		}
+		else 
+		{ rel.pos = rel.mayNewStart; }
+		wasap(abs.pos, rel.pos, rel.mayNewStart);
+			
+		abs.pos = abs.pos + rel.pos;
+		abs.isFinded = rel.isFinded;
+	
+		wasap(abs.pos, rel.pos, rel.mayNewStart);
+
+		rel = sodulibc_BytesEquals(source + abs.pos, sub);
+	} while (!abs.isFinded); 
+	out abs.pos;
+}
+*/
 
 ulongi sodulibc_charArray_Find(char *source, char *sub) 
 {
-	sodulibc_WHERE = { .pos = 0, .isFinded = false };
-	auto rel = sodulibc_BytesEquals(source, sub);
-	// ulongi last = 0;
-	while (!abs.isFinded) {
-		wasap(last, abs.pos, abs.mayNewStart);
-		// check abs
-		if (source[abs.pos] == '\0') { out ULONG_MAX; }
+	char first = *sub;
+	if (first == '\0') { return ULONG_MAX; }
+	
+	ulongi pos = 0;
+	for (; *(source + pos) != '\0'; pos++) {
+		if (*(source + pos) == first) { 
+			
+			ulongi i = 0;
+			for (; *(sub + i) != '\0'; i++) {
+				if (*(source + pos + i) != *(sub + i)) { break; }
+			}
+			if (*(sub + i) == '\0') { return pos; } 
+		}
 
-		if (rel.mayNewStart != ULONG_MAX) { abs.pos = abs.pos + rel.mayNewStart }
-		else { 
-		wasap(last, abs.pos, abs.mayNewStart);
-		// make step
-		auto rel = sodulibc_BytesEquals(source + abs.pos, sub); 
-		if (rel.mayNewStart == ULONG_MAX) { abs.pos = abs.pos + rel.pos; }
-		else { abs.pos = abs.pos + rel.mayNewStart; };
-		abs.isFinded = rel.isFinded;
-		// updated abs with new rel
-		wasap(last, abs.pos, abs.mayNewStart);
 	}
-	out abs.pos;
+	return ULONG_MAX;
 }
-
-
-
 
 
 
